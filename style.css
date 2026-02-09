@@ -8,58 +8,97 @@ body {
     align-items: center;
 }
 
+/* Glass effect container */
 .container {
-    background: white;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
     padding: 30px;
     border-radius: 20px;
     width: 380px;
     text-align: center;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.2);
     animation: fadeIn 0.8s ease-in-out;
 }
 
 h1 {
     margin-bottom: 20px;
-    color: #333;
+    color: white;
+    letter-spacing: 1px;
 }
 
+/* Inputs */
 input, textarea {
     width: 95%;
-    padding: 10px;
+    padding: 12px;
     margin: 8px 0;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 14px;
-}
-
-button {
-    padding: 12px 25px;
-    background: linear-gradient(to right, #667eea, #764ba2);
-    color: white;
+    border-radius: 10px;
     border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.9);
     transition: 0.3s;
 }
 
-button:hover {
-    transform: scale(1.05);
+/* Input focus effect */
+input:focus, textarea:focus {
+    box-shadow: 0 0 8px #764ba2;
+    transform: scale(1.02);
 }
 
+/* Button styling */
+button {
+    padding: 12px 25px;
+    background: linear-gradient(to right, #ff7eb3, #ff758c);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+/* Button hover glow */
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Memory list */
 .memory-list {
     margin-top: 15px;
     max-height: 200px;
     overflow-y: auto;
+    padding-right: 5px;
 }
 
-.card {
-    background: #f7f7ff;
-    padding: 12px;
-    margin: 8px 0;
+/* Custom scrollbar */
+.memory-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.memory-list::-webkit-scrollbar-thumb {
+    background: #ff758c;
     border-radius: 10px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Memory card */
+.card {
+    background: white;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
     animation: slideUp 0.4s ease;
+    transition: 0.3s;
+}
+
+/* Card hover effect */
+.card:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
 }
 
 .card h3 {
@@ -72,14 +111,15 @@ button:hover {
     color: #666;
 }
 
+/* Animations */
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes slideUp {
     from {
-        transform: translateY(10px);
+        transform: translateY(15px);
         opacity: 0;
     }
     to {
